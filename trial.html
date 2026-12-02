@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paste Train Pro trial</title>
+  <!--
+    The free-trial page of Paste Train Pro. It lives on the Paste Train website (copy it to the
+    paste-train-site repo; this file is the source of truth).
+    Paste Train opens it as trial.html#ext=<extension id>&start=1 when someone clicks
+    "Try free for 7 days". The page keeps a small note in this browser ("pasteTrainTrial") with
+    the trial's start time, so reinstalling Paste Train doesn't start a new trial. The note never
+    leaves the browser: the page only hands the start time to Paste Train itself.
+  -->
+  <style>
+    :root { color-scheme: light dark; --bg: #f5f6fa; --card: #ffffff; --fg: #1d1d1f; --muted: #6e6e73; --accent: #4263eb; --line: #e5e5ea; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #111113; --card: #1c1c1e; --fg: #f2f2f7; --muted: #98989f; --accent: #748ffc; --line: #38383a; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); }
+    main { width: min(560px, 100%); padding: 36px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+    .tag { display: inline-block; padding: 0 7px; border-radius: 5px; background: #fff3bf; color: #7a5300;
+      font-size: 12px; font-weight: 700; letter-spacing: .06em; line-height: 20px; }
+    h1 { margin: 12px 0 8px; font-size: 26px; line-height: 1.25; }
+    #status { margin: 0 0 24px; color: var(--muted); }
+    ul { margin: 0 0 24px; padding: 0; list-style: none; }
+    li { padding: 10px 0; border-top: 1px solid var(--line); }
+    li strong { color: var(--accent); }
+    .foot { margin: 0; color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="tag">PRO</span>
+    <h1 id="headline">Paste Train Pro</h1>
+    <p id="status">Start the free trial from the Paste Train panel: click <strong>Get Pro</strong>, then <strong>Try free for 7 days</strong>.</p>
+    <ul>
+      <li><strong>Paste, go to next field</strong>: fill a whole form with one shortcut, one field at a time.</li>
+      <li><strong>Paste all</strong>: paste the whole queue at once, with the separator you choose.</li>
+      <li><strong>Clean-up</strong>: tidy double spaces, broken lines and capitals as you add text.</li>
+    </ul>
+    <p class="foot">Set the shortcuts in Paste Train's settings. To buy Pro, open Paste Train and click Get Pro.</p>
+  </main>
+  <script>
+    (async () => {
+      const NOTE = 'pasteTrainTrial';
+      const TRIAL_MS = 7 * 86400000;
+      const params = new URLSearchParams(location.hash.slice(1));
+      const extensionId = params.get('ext');
+      if (!extensionId || params.get('start') !== '1') return; // just visiting: show the information, write nothing
+
+      const show = (headline, status) => {
+        document.getElementById('headline').textContent = headline;
+        document.getElementById('status').textContent = status;
+      };
+      const day = (time) => new Date(time).toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
+
+      let note = null;
+      try {
+        note = JSON.parse(localStorage.getItem(NOTE) || 'null');
+      } catch {}
+      const startedAt = typeof note?.startedAt === 'number' ? note.startedAt : Date.now();
+      const endsAt = startedAt + TRIAL_MS;
+
+      // Paste Train must confirm it got the start time; only then is a new trial written down,
+      // so a failed hand-off never uses up the trial
+      let confirmed = false;
+      try {
+        const reply = await chrome.runtime.sendMessage(extensionId, { type: 'trial/started', startedAt });
+        confirmed = reply?.ok === true;
+      } catch {}
+
+      if (note && Date.now() >= endsAt) {
+        show("You've already used your free trial in this browser", 'To keep using Pro, open Paste Train and click Get Pro.');
+      } else if (note) {
+        show('Your Pro trial is running', `It ends on ${day(endsAt)}.`);
+      } else if (confirmed) {
+        localStorage.setItem(NOTE, JSON.stringify({ startedAt }));
+        show('Your 7-day Pro trial has started', `Pro is unlocked in Paste Train until ${day(endsAt)}.`);
+      } else {
+        show("Paste Train didn't answer", 'Make sure Paste Train is installed and turned on, then click Try free for 7 days in its panel again.');
+      }
+    })();
+  </script>
+</body>
+</html>

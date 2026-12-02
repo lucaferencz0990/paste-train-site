@@ -55,7 +55,8 @@
         document.getElementById('headline').textContent = headline;
         document.getElementById('status').textContent = status;
       };
-      const day = (time) => new Date(time).toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
+      // In English like the rest of the page, whatever language the browser is set to
+      const day = (time) => new Date(time).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
 
       let note = null;
       try {

@@ -23,8 +23,8 @@
   const usualKeys = isMac
     ? { add: '⌃⇧C', paste: '⌃⇧V', nextField: '⌃⇧N', pasteAll: '⌃⇧A' }
     : isChromeOS
-      ? { add: 'Alt+Shift+Q', paste: 'Alt+Shift+F', nextField: 'Alt+Shift+J', pasteAll: 'Alt+Shift+P' }
-      : { add: 'Alt+Shift+Q', paste: 'Alt+Shift+V', nextField: 'Alt+Shift+N', pasteAll: 'Alt+Shift+P' };
+      ? { add: 'Alt+Shift+Q', paste: 'Alt+Shift+F', nextField: 'Alt+Shift+J', pasteAll: 'Alt+Shift+K' }
+      : { add: 'Alt+Shift+Q', paste: 'Alt+Shift+V', nextField: 'Alt+Shift+F', pasteAll: 'Alt+Shift+L' };
 
   function showKeys(keys) {
     for (const [name, key] of Object.entries(keys)) {
@@ -72,7 +72,10 @@
   for (const link of all('.store-link')) if (STORE_URL) link.href = STORE_URL;
 
   function pointProButtons() {
+    // The store's version can't start a trial until Pro is on sale; a copy that answers here can
     const trial = $('#pro-try');
+    trial.hidden = !PRO_ON_SALE && !extensionId;
+    $('#pro-soon').hidden = !trial.hidden;
     if (extensionId) trial.href = `trial.html#ext=${extensionId}&start=1`;
     else if (STORE_URL) trial.href = STORE_URL;
     const billing = $('input[name="billing"]:checked')?.value ?? 'yearly';

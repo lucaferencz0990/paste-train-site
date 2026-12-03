@@ -89,14 +89,6 @@
     requestAnimationFrame(glide);
   }
 
-  // For pager.js: after jumping to another part of the page, stand there without gliding
-  window.pasteTrainScene = {
-    settle() {
-      target = shown = scrolled();
-      show(shown);
-    },
-  };
-
   build();
   show(shown);
   addEventListener('scroll', onScroll, { passive: true });

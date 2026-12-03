@@ -386,8 +386,6 @@ h3 { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.25; letter-spa
   border-radius: 6px;
   background: var(--ground);
   font-weight: 600;
-  user-select: all; /* one click selects the whole detail */
-  cursor: text;
 }
 
 .practice-form { display: grid; gap: 12px; margin-top: 14px; }
@@ -697,21 +695,6 @@ input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
   .trial-sign, .policy .summary { box-shadow: inset 0 0 0 1px var(--sign-line); }
 }
 
-/* ---------- Section by section (pager.js, with a mouse or trackpad) ---------- */
-/* Each section fills the screen, its content in the middle */
-
-.paged .section {
-  display: grid;
-  align-content: center;
-  min-height: 100svh;
-  padding-block: clamp(56px, 8svh, 104px);
-}
-.paged .section + .section { padding-top: clamp(56px, 8svh, 104px); }
-.paged .close { display: flex; flex-direction: column; min-height: 100svh; padding-top: clamp(56px, 8svh, 104px); }
-.paged .close-title { margin-top: auto; }
-.paged .close > .pill-button { align-self: flex-start; }
-.paged .close-scene { margin-top: auto; }
-
 /* ---------- Motion ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -740,6 +723,10 @@ input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
   }
 
   html { scroll-behavior: smooth; }
+
+  /* How it works: the tickets come out of the dispenser one by one (site.js starts it) */
+  .ticket { transition: opacity 500ms ease, transform 800ms var(--ease-out); transition-delay: calc(var(--i, 0) * 110ms); }
+  .ticket-line.waiting .ticket { opacity: 0; transform: translateX(56px); }
 
   /* Scrolling (train.js drives it): the train crosses, the slogan lifts away, the second line takes over */
   .scene .hero { height: 210svh; }

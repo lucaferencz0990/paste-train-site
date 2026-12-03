@@ -5,6 +5,7 @@
 (() => {
   const STORE_URL = 'https://chromewebstore.google.com/detail/paste-train/anookbphdmhahfledchaflpefjelaoaj'; // the Chrome Web Store listing
   const STORE_ID = 'anookbphdmhahfledchaflpefjelaoaj'; // its extension id, so visitors who already have it are recognized
+  const PRO_ON_SALE = false; // turn on once the version with Pro (1.1.0) is on the Chrome Web Store
   const CHECKOUT = { // Polar checkout links (the same ones as in src/lib/pro-config.ts)
     yearly: 'https://buy.polar.sh/polar_cl_NjsUuFuatN3fj9lUXnZGp1oKJCX3gFhY42pRo4O4eU2',
     monthly: 'https://buy.polar.sh/polar_cl_QvA7JPRKqTcJyldTSq4WtUwiQGmx56McJZHuv0Dx1SL',
@@ -76,7 +77,7 @@
     else if (STORE_URL) trial.href = STORE_URL;
     const billing = $('input[name="billing"]:checked')?.value ?? 'yearly';
     const buy = $('#pro-buy');
-    buy.hidden = !CHECKOUT[billing];
+    buy.hidden = !PRO_ON_SALE || !CHECKOUT[billing];
     if (CHECKOUT[billing]) buy.href = CHECKOUT[billing];
   }
   for (const option of all('input[name="billing"]')) option.addEventListener('change', pointProButtons);
@@ -97,4 +98,16 @@
   $('#target-table').addEventListener('input', () => {
     $('#table-done').hidden = !sameAs(valuesOf('#target-table input'), tableAnswer);
   });
+
+  // ---------- The tickets slide in once, when "How it works" comes into view ----------
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const line = $('.ticket-line');
+    line.classList.add('waiting');
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      line.classList.remove('waiting');
+      observer.disconnect();
+    }, { rootMargin: '0px 0px -15% 0px' }).observe(line);
+  }
 })();

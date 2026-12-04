@@ -5,7 +5,7 @@
 (() => {
   const STORE_URL = 'https://chromewebstore.google.com/detail/paste-train/anookbphdmhahfledchaflpefjelaoaj'; // the Chrome Web Store listing
   const STORE_ID = 'anookbphdmhahfledchaflpefjelaoaj'; // its extension id, so visitors who already have it are recognized
-  const PRO_ON_SALE = false; // turn on once the version with Pro (1.1.0) is on the Chrome Web Store
+  const PRO_ON_SALE = true; // on since 1.1.0, the version with Pro, is on the Chrome Web Store
   const CHECKOUT = { // Polar checkout links (the same ones as in src/lib/pro-config.ts)
     yearly: 'https://buy.polar.sh/polar_cl_NjsUuFuatN3fj9lUXnZGp1oKJCX3gFhY42pRo4O4eU2',
     monthly: 'https://buy.polar.sh/polar_cl_QvA7JPRKqTcJyldTSq4WtUwiQGmx56McJZHuv0Dx1SL',

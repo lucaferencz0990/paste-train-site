@@ -624,7 +624,7 @@ input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
   .same-keys, .board, .plan-pro { box-shadow: inset 0 0 0 1px var(--sign-line); }
 }
 
-/* ---------- The other pages: the trial and the privacy policy ---------- */
+/* ---------- The other pages: the trial, the privacy policy and the terms ---------- */
 
 .page-bar {
   display: flex;

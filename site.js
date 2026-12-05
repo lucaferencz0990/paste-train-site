@@ -5,7 +5,6 @@
 (() => {
   const STORE_URL = 'https://chromewebstore.google.com/detail/paste-train/anookbphdmhahfledchaflpefjelaoaj'; // the Chrome Web Store listing
   const STORE_ID = 'anookbphdmhahfledchaflpefjelaoaj'; // its extension id, so visitors who already have it are recognized
-  const PRO_ON_SALE = true; // on since 1.1.0, the version with Pro, is on the Chrome Web Store
   const CHECKOUT = { // Polar checkout links (the same ones as in src/lib/pro-config.ts)
     yearly: 'https://buy.polar.sh/polar_cl_NjsUuFuatN3fj9lUXnZGp1oKJCX3gFhY42pRo4O4eU2',
     monthly: 'https://buy.polar.sh/polar_cl_QvA7JPRKqTcJyldTSq4WtUwiQGmx56McJZHuv0Dx1SL',
@@ -72,15 +71,13 @@
   for (const link of all('.store-link')) if (STORE_URL) link.href = STORE_URL;
 
   function pointProButtons() {
-    // The store's version can't start a trial until Pro is on sale; a copy that answers here can
+    // A copy of Paste Train that answers here starts the trial; otherwise Try leads to the store first
     const trial = $('#pro-try');
-    trial.hidden = !PRO_ON_SALE && !extensionId;
-    $('#pro-soon').hidden = !trial.hidden;
     if (extensionId) trial.href = `trial.html#ext=${extensionId}&start=1`;
     else if (STORE_URL) trial.href = STORE_URL;
     const billing = $('input[name="billing"]:checked')?.value ?? 'yearly';
     const buy = $('#pro-buy');
-    buy.hidden = !PRO_ON_SALE || !CHECKOUT[billing];
+    buy.hidden = !CHECKOUT[billing];
     if (CHECKOUT[billing]) buy.href = CHECKOUT[billing];
   }
   for (const option of all('input[name="billing"]')) option.addEventListener('change', pointProButtons);

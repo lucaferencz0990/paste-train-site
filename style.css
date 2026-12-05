@@ -575,7 +575,6 @@ input:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 .plan-pro :focus-visible { outline-color: #ffffff; }
 .text-link.on-sign { color: var(--sign-text); }
 .fine { margin: 18px 0 0; color: var(--sign-muted); font-size: 14px; }
-.pro-soon { margin-top: 30px; color: var(--sign-text); font-size: 17px; font-weight: 600; }
 
 /* Privacy */
 .privacy-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(28px, 5vw, 72px); margin: 32px 0 24px; }

@@ -3,9 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Paste Train: copy several things, paste them back in order</title>
-  <meta name="description" content="A Chrome extension that keeps what you copy in a line and pastes it back one by one, in order. Your normal copy and paste stay the same.">
+  <title>Paste Train: copy multiple things, paste them back in order</title>
+  <meta name="description" content="A free Chrome extension: copy multiple things, then paste them back one by one, in order. Fill in forms from a spreadsheet without switching tabs.">
   <meta name="theme-color" content="#d42d2a">
+  <link rel="canonical" href="https://pastetrain.com/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Paste Train">
+  <meta property="og:url" content="https://pastetrain.com/">
+  <meta property="og:title" content="Paste Train: copy multiple things, paste them back in order">
+  <meta property="og:description" content="A free Chrome extension: copy multiple things, then paste them back one by one, in order. Fill in forms from a spreadsheet without switching tabs.">
+  <meta property="og:image" content="https://pastetrain.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Paste Train in Chrome's side panel, filling in a shipping form one field at a time">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Paste Train",
+    "url": "https://pastetrain.com/",
+    "description": "Copy multiple things, then paste them back one by one, in order. Made for filling in forms from tables and spreadsheets.",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome",
+    "installUrl": "https://chromewebstore.google.com/detail/paste-train/anookbphdmhahfledchaflpefjelaoaj",
+    "image": "https://pastetrain.com/og-image.png",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
   <link rel="preload" href="fonts/big-shoulders-display-800-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -166,7 +193,7 @@
           <span class="ticket-number" aria-hidden="true">01</span>
           <div class="ticket-body">
             <h3>Take a ticket</h3>
-            <p>Select a name, an email, a phone number, anything, and press <kbd class="key key-add">⌃⇧C</kbd>. Or right-click it and choose <em>Add to Paste Train</em>. Do it for each detail you need.</p>
+            <p>Select a name, an email, a phone number, anything, and press <kbd class="key key-add">Alt+Shift+Q</kbd>. Or right-click it and choose <em>Add to Paste Train</em>. Do it for each detail you need.</p>
           </div>
         </li>
         <li class="ticket reveal" style="--i: 1">
@@ -180,14 +207,14 @@
           <span class="ticket-number" aria-hidden="true">03</span>
           <div class="ticket-body">
             <h3>Paste in order</h3>
-            <p>Press <kbd class="key key-paste">⌃⇧V</kbd> for each field. Every press pastes the next ticket, in the order you took them.</p>
+            <p>Press <kbd class="key key-paste">Alt+Shift+V</kbd> for each field. Every press pastes the next ticket, in the order you took them.</p>
           </div>
         </li>
       </ol>
 
       <div class="same-keys">
-        <h3>Your <kbd class="native-copy">⌘C</kbd> and <kbd class="native-paste">⌘V</kbd> stay exactly the same</h3>
-        <p>Paste Train has its own shortcuts, so normal copy and paste keep working like before. Use your clipboard for one-off things and the line for sequences, side by side. If you'd rather have <span class="native-copy">⌘C</span> and <span class="native-paste">⌘V</span> run the line, turn that on in the panel's settings.</p>
+        <h3>Your <kbd class="native-copy">Ctrl+C</kbd> and <kbd class="native-paste">Ctrl+V</kbd> stay exactly the same</h3>
+        <p>Paste Train has its own shortcuts, so normal copy and paste keep working like before. Use your clipboard for one-off things and the line for sequences, side by side. If you'd rather have <span class="native-copy">Ctrl+C</span> and <span class="native-paste">Ctrl+V</span> run the line, turn that on in the panel's settings.</p>
       </div>
     </section>
 
@@ -201,11 +228,11 @@
         <article id="form-practice" class="practice" aria-labelledby="form-practice-title">
           <h3 id="form-practice-title">Fill a form</h3>
           <ol class="steps">
-            <li>Select each of these, one at a time, and press <kbd class="key key-add">⌃⇧C</kbd>.</li>
+            <li>Select each of these, one at a time, and press <kbd class="key key-add">Alt+Shift+Q</kbd>.</li>
           </ol>
           <p class="chips"><span class="chip">Ada Lovelace</span><span class="chip">ada@example.com</span><span class="chip">London</span></p>
           <ol class="steps" start="2">
-            <li>Click into <em>Name</em> and press <kbd class="key key-paste">⌃⇧V</kbd>. Press <kbd>Tab</kbd> and paste again, then once more.</li>
+            <li>Click into <em>Name</em> and press <kbd class="key key-paste">Alt+Shift+V</kbd>. Press <kbd>Tab</kbd> and paste again, then once more.</li>
           </ol>
           <form class="practice-form" autocomplete="off">
             <label>Name <input id="practice-name" type="text"></label>
@@ -224,7 +251,7 @@
             <span class="pro-label">Included in Pro · free to try here</span>
           </div>
           <ol class="steps">
-            <li>Drag across the whole table to select every cell, then press <kbd class="key key-add">⌃⇧C</kbd> once. Each cell becomes its own ticket.</li>
+            <li>Drag across the whole table to select every cell, then press <kbd class="key key-add">Alt+Shift+Q</kbd> once. Each cell becomes its own ticket.</li>
           </ol>
           <table id="source-table" class="sheet">
             <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">City</th></tr></thead>
@@ -234,7 +261,7 @@
             </tbody>
           </table>
           <ol class="steps" start="2">
-            <li>Click the first empty cell and press <kbd class="key key-nextField">⌃⇧N</kbd> six times. It pastes, then moves to the next cell by itself.</li>
+            <li>Click the first empty cell and press <kbd class="key key-nextField">Alt+Shift+F</kbd> six times. It pastes, then moves to the next cell by itself.</li>
           </ol>
           <table id="target-table" class="sheet">
             <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">City</th></tr></thead>
@@ -256,10 +283,10 @@
       <div class="board">
         <h2 id="shortcuts-title" class="board-title">Shortcuts</h2>
         <dl class="board-rows">
-          <div><dt>Add to the line</dt><dd><kbd class="key key-add">⌃⇧C</kbd></dd></div>
-          <div><dt>Paste the next one</dt><dd><kbd class="key key-paste">⌃⇧V</kbd></dd></div>
-          <div><dt>Paste, then go to the next field <span class="pro-tag">PRO</span></dt><dd><kbd class="key key-nextField">⌃⇧N</kbd></dd></div>
-          <div><dt>Paste everything at once <span class="pro-tag">PRO</span></dt><dd><kbd class="key key-pasteAll">⌃⇧A</kbd></dd></div>
+          <div><dt>Add to the line</dt><dd><kbd class="key key-add">Alt+Shift+Q</kbd></dd></div>
+          <div><dt>Paste the next one</dt><dd><kbd class="key key-paste">Alt+Shift+V</kbd></dd></div>
+          <div><dt>Paste, then go to the next field <span class="pro-tag">PRO</span></dt><dd><kbd class="key key-nextField">Alt+Shift+F</kbd></dd></div>
+          <div><dt>Paste everything at once <span class="pro-tag">PRO</span></dt><dd><kbd class="key key-pasteAll">Alt+Shift+L</kbd></dd></div>
         </dl>
         <p class="board-note when-installed">Not your favorite keys? <button id="customize-shortcuts" class="board-link" type="button">Customize them</button></p>
         <p class="board-note when-missing">You can change any of them later, in Chrome's shortcut settings.</p>
@@ -320,7 +347,6 @@
             <a id="pro-try" class="pill-button big red" href="#install">Try free for 7 days</a>
             <a id="pro-buy" class="text-link on-sign" href="#install">Buy Pro</a>
           </div>
-          <p id="pro-soon" class="fine pro-soon" hidden>Pro arrives with the next update of Paste Train, very soon.</p>
           <p class="fine">Renews every month or year until you cancel. Cancel any time in the <a href="https://polar.sh/paste-train/portal">customer portal</a>; Pro stays on until the end of the period you paid for. Full refund within 14 days of a payment.</p>
           <p class="fine">No card and no sign-up for the trial. When it ends, Pro locks and everything free keeps working.</p>
         </div>
@@ -342,7 +368,7 @@
   <section id="install" class="close" aria-labelledby="close-title">
     <h2 id="close-title" class="close-title">All aboard.</h2>
     <p class="close-text when-missing">Free to add. Your normal copy and paste stay the same.</p>
-    <p class="close-text when-installed">You're all set. Select something and press <kbd class="key key-add">⌃⇧C</kbd>.</p>
+    <p class="close-text when-installed">You're all set. Select something and press <kbd class="key key-add">Alt+Shift+Q</kbd>.</p>
     <a class="pill-button big when-missing store-link" href="#install">Add to Chrome <span class="free">Free</span></a>
     <div class="close-scene" aria-hidden="true">
       <svg class="close-train" viewBox="0 0 372 140" role="presentation">

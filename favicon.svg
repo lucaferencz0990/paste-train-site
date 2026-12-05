@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Paste Train icon for the toolbar (16 and 32 px): the bullet train's long black nose sliding
+       in from the right, with its glowing headlight, on the dispenser red. Only big shapes:
+       at 16 px every unit here is half a pixel. -->
+  <clipPath id="tile"><rect width="32" height="32" rx="7"/></clipPath>
+  <g clip-path="url(#tile)">
+    <rect width="32" height="32" fill="#d42d2a"/>
+    <path d="M32 9 H20 C12.5 9 6.5 14.5 3.6 21 C2.9 22.6 4 24.5 5.8 24.5 H32 Z" fill="#1d1b18"/>
+    <path d="M12.5 16 C14.8 13.4 17.6 12.3 21 12.3 H26 V16.8 H12.5 Z" fill="#6a6155"/>
+    <rect x="4.6" y="19.4" width="7" height="2.8" rx="1.4" fill="#ff5a36" transform="rotate(-18 8.1 20.8)"/>
+    <rect x="0" y="27" width="32" height="2" fill="#1d1b18"/>
+  </g>
+</svg>

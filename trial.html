@@ -68,6 +68,9 @@
 
   <script>
     (async () => {
+      // Inside another page's frame, start nothing: another website could otherwise load this
+      // page out of sight and start (and so use up) someone's trial
+      if (window.top !== window.self) return;
       const NOTE = 'pasteTrainTrial';
       const DAY = 86400000;
       const TRIAL_MS = 7 * DAY;
